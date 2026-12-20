@@ -1,10 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 <?import javafx.scene.text.Font?>
-<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
-    <Label text="Products Management Section" textFill="#102A43">
-        <font><Font name="System Bold" size="24.0"/></font>
-    </Label>
-    <Label text="Here you will list all your products." textFill="#64748B"/>
+
+<VBox maxHeight="Infinity" maxWidth="Infinity" spacing="16.0"
+      style="-fx-padding: 30; -fx-background-color: #F4F6F8;"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.commercialjavaproject.ProductsController">
+
+    <HBox alignment="CENTER_LEFT" spacing="15.0">
+        <VBox HBox.hgrow="ALWAYS">
+            <Label text="Products" textFill="#102A43">
+                <font><Font name="System Bold" size="26.0"/></font>
+            </Label>
+            <Label text="Admins manage all products. Managers manage only their own products."
+                   textFill="#64748B" style="-fx-font-size: 13px;"/>
+        </VBox>
+        <Button fx:id="addProductBtn" onAction="#addProduct" text="+ Add Product" prefHeight="40.0" prefWidth="150.0"
+                style="-fx-background-color: #4F46E5; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;"/>
+    </HBox>
+
+    <TableView fx:id="productsTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="55"/>
+            <TableColumn fx:id="colImage" text="Image" prefWidth="80"/>
+            <TableColumn fx:id="colName" text="Product" prefWidth="210"/>
+            <TableColumn fx:id="colSubcategory" text="Subcategory" prefWidth="150"/>
+            <TableColumn fx:id="colManager" text="Manager" prefWidth="150"/>
+            <TableColumn fx:id="colPrice" text="Price" prefWidth="95"/>
+            <TableColumn fx:id="colStock" text="Stock" prefWidth="80"/>
+            <TableColumn fx:id="colActions" text="Actions" prefWidth="125"/>
+        </columns>
+    </TableView>
 </VBox>
